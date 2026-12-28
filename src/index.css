@@ -1,0 +1,108 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+
+  .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+}
+
+/* Custom sleek scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.25);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.45);
+}
+
+/* Animated route dash */
+@keyframes routeDash {
+  to {
+    stroke-dashoffset: -32;
+  }
+}
+.animate-route-dash {
+  animation: routeDash 1.4s linear infinite;
+}
+
+@keyframes pulseRing {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.75;
+  }
+  100% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+}
+.animate-pulse-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pulseRing 2s ease-out infinite;
+}
+
+/* Safe area padding for notched phones */
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+/* Leaflet polish */
+.leaflet-container {
+  font-family: 'Inter', sans-serif !important;
+  background: #0b1120 !important;
+}
+.riq-map-label,
+.riq-courier-dot {
+  background: transparent !important;
+  border: none !important;
+}
+
+/* Custom range slider */
+input[type='range'].riq-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 9999px;
+  background: rgba(148, 163, 184, 0.28);
+  outline: none;
+}
+input[type='range'].riq-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: #06b6d4;
+  border: 2.5px solid #ffffff;
+  box-shadow: 0 2px 10px rgba(6, 182, 212, 0.45);
+  cursor: pointer;
+  transition: transform 0.12s ease;
+}
+input[type='range'].riq-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+input[type='range'].riq-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: #06b6d4;
+  border: 2.5px solid #ffffff;
+  box-shadow: 0 2px 10px rgba(6, 182, 212, 0.45);
+  cursor: pointer;
+}
